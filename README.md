@@ -258,13 +258,14 @@ PHP error ถูกบันทึกไว้ที่ `storage/logs/php-error.
 ### สร้างภาพหน้าจอใหม่
 
 ```bash
-node docs/capture-screenshots.mjs
+npm i -D playwright && node docs/capture-screenshots.mjs
 ```
 
-สคริปต์ต้องรันผ่าน runner ที่มี Playwright/patchright เช่น
+สคริปต์ใช้ Chrome ที่ติดตั้งอยู่ในเครื่องผ่าน `channel: 'chrome'` จึงไม่ต้องดาวน์โหลด Chromium ของ Playwright
+ถ้าระบบรันอยู่คนละพอร์ต ระบุด้วย `BASE_URL`
 
 ```bash
-node <path-to>/browser.mjs http://localhost:8080/ --script docs/capture-screenshots.mjs
+BASE_URL=http://localhost:8090 node docs/capture-screenshots.mjs
 ```
 
 ---

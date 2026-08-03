@@ -1,52 +1,77 @@
-const OUT = 'C:/Users/aekun/Downloads/anest-prepost-demo/docs/screenshots';
-const BASE = 'http://localhost:8090';
+/**
+ * capture-screenshots.mjs — เก็บภาพหน้าจอสำหรับ README
+ *
+ * ใช้ Playwright กับ Chrome ที่ติดตั้งอยู่ในเครื่องจริงผ่าน channel: 'chrome'
+ * จึงไม่ต้องพึ่ง Chromium ที่ Playwright ดาวน์โหลดมาเอง ซึ่งบางเครื่อง
+ * ติดตั้งไม่สมบูรณ์แล้วขึ้น error "side-by-side configuration is incorrect"
+ *
+ * วิธีใช้:
+ *   1) สตาร์ตระบบก่อน      docker compose up -d
+ *   2) ติดตั้ง Playwright   npm i -D playwright
+ *   3) รัน                  node docs/capture-screenshots.mjs
+ *
+ * เปลี่ยนปลายทางได้ด้วย BASE_URL เช่น
+ *   BASE_URL=http://localhost:8090 node docs/capture-screenshots.mjs
+ */
 
-export default async function run(page, ui) {
-  const done = [];
-  const shot = async (name, opts = {}) => {
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${OUT}/${name}.png`, ...opts });
-    done.push(name);
-  };
+import { chromium } from 'playwright';
+import { fileURLToPath } from 'node:url';
 
-  await page.setViewportSize({ width: 1440, height: 900 });
+const BASE = process.env.BASE_URL || 'http://localhost:8080';
+const OUT  = fileURLToPath(new URL('./screenshots/', import.meta.url));
 
-  // 1) landing page
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  await shot('01-landing', { fullPage: true });
+const browser = await chromium.launch({
+  headless: true,
+  channel: 'chrome',                 // ใช้ Chrome ที่ติดตั้งจริงในเครื่อง
+  args: ['--no-sandbox', '--disable-dev-shm-usage'],
+});
 
-  // 2) login page
+const ctx = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  deviceScaleFactor: 2,
+  locale: 'th-TH',
+});
+const page = await ctx.newPage();
+const done = [];
+
+const shot = async (name, fullPage = false) => {
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${OUT}${name}.png`, fullPage });
+  done.push(name);
+};
+
+try {
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 30000 });
+  await shot('01-landing', true);
+
   await page.goto(`${BASE}/LOGIN/login.php`, { waitUntil: 'networkidle' });
   await shot('02-login');
 
-  // 3) log in via the demo form on the landing page
+  // เข้าสู่ระบบผ่านปุ่ม demo บนหน้าแรก
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  const snap = await ui.snapshot();
-  const btn = snap.match(/@(e\d+) button "เข้าใช้งานทันที[^"]*"/)?.[1];
-  if (!btn) return { error: 'demo login button not found', snap };
-  await ui.click('@' + btn);
+  await page.getByRole('button', { name: /เข้าใช้งานทันที/ }).click();
   await page.waitForLoadState('networkidle');
-  await shot('03-dashboard', { fullPage: false });
+  await shot('03-dashboard');
 
-  // 4) ตารางรอส่ง
   await page.goto(`${BASE}/HOME/table_Pre_approve.php`, { waitUntil: 'networkidle' });
   await shot('04-table-pre-approve');
 
-  // 5) หน้าค้นหาผู้ป่วย
   await page.goto(`${BASE}/HOME/search.php`, { waitUntil: 'networkidle' });
   await shot('05-search');
 
-  // 6) แบบฟอร์ม Pre
   await page.goto(`${BASE}/src/PRE/Pre_anes.html`, { waitUntil: 'networkidle' });
   await shot('06-form-pre');
 
-  // 7) หน้าพรีวิว/ส่งเข้า HIS
   await page.goto(`${BASE}/src/PRE/Preview_preApprove.php?id=1`, { waitUntil: 'networkidle' });
   await shot('07-preview-send');
 
-  // 8) สรุปยอด
   await page.goto(`${BASE}/HOME/total.php`, { waitUntil: 'networkidle' });
   await shot('08-total');
 
-  return { captured: done, outDir: OUT };
+  console.log(JSON.stringify({ ok: true, captured: done }, null, 2));
+} catch (e) {
+  console.log(JSON.stringify({ ok: false, captured: done, error: String(e).slice(0, 400) }, null, 2));
+  process.exitCode = 1;
+} finally {
+  await browser.close();
 }
