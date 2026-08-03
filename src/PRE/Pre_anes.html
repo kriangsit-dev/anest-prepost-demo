@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta name="api-base" content="/api">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบฟอร์ม Pre-Post Assessment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../CSS/style_pre.css">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <h1>Anes Pre-Post ประเมินผู้ป่วยก่อนและหลังระงับความรู้สึก</h1>
+
+  <div class="patient-record-section">
+    <p>PRE ANESTHETIC RECORD</p>
+    <div class="row g-3">
+      <div class="col-md-6" style="margin-left: 70px;">
+        <label class="form-label">NAME
+          <input type="text" class="form-control" name="name" id="first_name" required style="width: 130px;">
+        </label>
+      </div>
+      <div class="col-md-6" style="margin-left: -340px;">
+        <label class="form-label">LASTNAME
+          <input type="text" class="form-control" name="lastname" id="last_name" required style="width: 130px;">
+        </label>
+      </div>
+      <div class="col-md-3 " style="margin-left: -290px;">
+        <label class="form-label">AGE
+          <input type="number" class="form-control" name="age" id="age" min="0"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+            onkeypress="return event.charCode >= 48 && event.charCode <= 57" style="width: 50px;">
+        </label>
+      </div>
+      <div class="col-md-3" style="margin-left:-130px;">
+        <label class="form-label">HN
+          <input type="number" class="form-control" name="hn" id="hn" min="0"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+            onkeypress="return event.charCode >= 48 && event.charCode <= 57" style="width: 80px;">
+        </label>
+      </div>
+      <div class="col-md-3" style="margin-left: -135px;">
+        <label class="form-label">AN
+          <input type="number" class="form-control" name="an" id="an" min="0"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+            onkeypress="return event.charCode >= 48 && event.charCode <= 57" style="width: 80px;">
+        </label>
+      </div>
+
+      <div class="col-md-6" style="margin-left: 70px; display:flex; gap:10px; align-items:flex-start;">
+        <!-- เลือกประเภทผู้ป่วย -->
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="patTypeBtn"
+                  data-bs-toggle="dropdown" aria-expanded="false" style="width:80px">
+            OPD
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="patTypeBtn" id="patTypeMenu">
+            <li><a class="dropdown-item" href="#" data-pattypid="10">OPD</a></li>
+            <li><a class="dropdown-item" href="#" data-pattypid="20">IPD</a></li>
+          </ul>
+        </div>
+      
+        <!-- รายชื่อวอร์ด -->
+        <label class="form-label mb-0" style="flex:1">WARD
+          <select class="form-select select2" name="ward" id="wardDropdown" style="width: 600px;">
+            <option value="">-- เลือกหรือค้นหา WARD --</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" classname="lacation">
+    <h3>สถานที่ประเมินผู้ป่วย</h3>
+    <div class="checkbox-group">
+      <div class="form-check me-3">
+        <input type="checkbox" class="form-check-input" name="สถานที่ประเมินผู้ป่วย[]" value="pac" id="pacCheckbox"
+          data-group="location" data-target="pacDateContainer" onclick="onlyOne(this)">
+        <label class="form-check-label" for="pacCheckbox">PAC</label>
+      </div>
+      <div id="pacDateContainer" class="inline-input" style="display: none;">
+        <label class="form-label" for="pac_date_box">DATE:</label>
+        <input type="date" class="form-control" name="pac_date" id="pac_date_box">
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="สถานที่ประเมินผู้ป่วย[]" value="or" id="orLocation"
+          data-group="location" onclick="onlyOne(this)">
+        <label class="form-check-label" for="orLocation">OR</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="สถานที่ประเมินผู้ป่วย[]" value="ward" id="wardLocation"
+          data-group="location" onclick="onlyOne(this)">
+        <label class="form-check-label" for="wardLocation">Ward</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="สถานที่ประเมินผู้ป่วย[]" value="other"
+          id="otherCheckboxLocation" data-group="location" data-target="otherLocationInput" onclick="onlyOne(this)">
+        <label class="form-check-label" for="otherCheckboxLocation">OTHER</label>
+
+        <div id="otherLocationInput" class="inline-input" style="display: none;">
+          <input type="text" class="form-control" name="otherBox" id="otherBox" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <h3 class="mt-3">ประเภทคนไข้</h3>
+    <div class="checkbox-group">
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="ประเภทคนไข้[]" value="elective" id="electiveType"
+          data-group="Service_type" onclick="onlyOne(this)">
+        <label class="form-check-label" for="electiveType">Elective</label>
+      </div>
+      <div class="form-check form-check-inline">-
+        <input type="checkbox" class="form-check-input" name="ประเภทคนไข้[]" value="emergency" id="emergencyType"
+          data-group="Service_type" onclick="onlyOne(this)">
+        <label class="form-check-label" for="emergencyType">Emergency</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="ประเภทคนไข้[]" value="ods" id="odsType"
+          data-group="Service_type" onclick="onlyOne(this)">
+        <label class="form-check-label" for="odsType">ODS</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="ประเภทคนไข้[]" value="smc" id="smcType"
+          data-group="Service_type" onclick="onlyOne(this)">
+        <label class="form-check-label" for="smcType">SMC</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="ประเภทคนไข้[]" value="mis" id="misType"
+          data-group="Service_type" onclick="onlyOne(this)">
+        <label class="form-check-label" for="misType">MIS</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="ประเภทคนไข้[]" value="other" id="otherCheckboxService"
+          data-group="Service_type" data-target="otherServiceInput" onclick="onlyOne(this)">
+        <label class="form-check-label" for="otherCheckboxService">OTHER</label>
+      </div>
+      <div id="otherServiceInput" class="inline-input" style="display: none;">
+        <input type="text" class="form-control" name="other_ประเภทคนไข้" id="other_ประเภทคนไข้" placeholder="">
+      </div>
+    </div>
+
+    <h3 class="mt-3">Service</h3>
+    <div class="checkbox-group">
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="surgery" id="surgeryService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="surgeryService">Surgery</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="orthopedic" id="orthopedicService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="orthopedicService">Orthopedic</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="ob-gyn" id="obgynService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="obgynService">OB-GYN</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="eent" id="eentService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="eentService">EENT</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="urosx" id="urosxService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="urosxService">UroSx</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="plasticsx" id="plasticsxService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="plasticsxService">PlasticSx</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="pedsx" id="pedsxService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="pedsxService">PedSx</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="neurosx" id="neurosx"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="neurosx">NeuroSx</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="cvt" id="cvtService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="cvtService">CVT</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="outside" id="outsideService"
+          data-group="service" onclick="onlyOne(this)">
+        <label class="form-check-label" for="outsideService">Outside</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="service[]" value="other" id="otherCheckBox2"
+          data-group="service" data-target="otherServiceInput2" onclick="onlyOne(this)">
+        <label class="form-check-label" for="otherCheckBox2">OTHER</label>
+      </div>
+      <div id="otherServiceInput2" class="inline-input" style="display: none;">
+        <input type="text" class="form-control" name="other_service" id="other_service" placeholder="">
+      </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+      <div class="col-md-6">
+        <label class="form-label">Diagnosis
+          <input type="text" class="form-control" name="diagnosis" id="diagnosis" style="margin-left: 10px;">
+        </label>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label mb-0" style="flex:1">แพทย์เจ้าของคนไข้
+          <select class="form-select select2"
+                  id="แพทย์เจ้าของคนไข้"
+                  name="doctor_name"
+                  style="margin-left: 150px;margin-top: -35px;">
+            <option value="">-- เลือกหรือค้นหา แพทย์ --</option>
+          </select>
+        </label>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Operation
+          <input type="text" class="form-control" name="operation" id="operation" style="margin-left: 6px;width: 300px;">
+        </label>
+      </div>
+      <div class="col-md-6"style="margin-left: 650   px; ">
+        <label class="form-label">Date of operation
+          <input type="date" class="form-control" name="surgery_date" id="surgery_date" style="margin-left: 8px;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Patient history</h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="form-group-flex">
+          <label class="form-label">Underlying disease</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="underlying_disease[]" value="no"
+              id="underlying_disease" data-group="underlying" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noUnderlying">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="underlying_disease[]" value="yes"
+              id="underlying_disease_Y" data-group="underlying" data-target="underlyingDiseaseOther"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesUnderlying">Yes</label>
+          </div>
+          <div id="underlyingDiseaseOther" class="inline-input" style="display: none; width: 900px;">
+            <textarea name="underlyingbox" id="underlyingbox" style="width: 400px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group-flex">
+          <label class="form-label">Current medication</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="current_medication[]" value="no"
+              id="current_medication" data-group="current_medication" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noMedication">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="current_medication[]" value="yes"
+              id="current_medication_Y" data-group="current_medication" data-target="currentMedicationOther"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesMedication">Yes</label>
+          </div>
+          <div id="currentMedicationOther" class="inline-input" style="display: none;">
+            <textarea name="currentbox" id="currentbox" style="width: 400px;"></textarea>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="col-md-12">
+        <label class="form-label">Other</label>
+        <textarea class="form-control" name="otherBox5" id="otherBox5" rows="2" placeholder=""></textarea>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group-flex">
+          <label class="form-label">Allergy</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="allergy[]" value="no" id="allergy"
+              data-group="allergy" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noAllergy">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="allergy[]" value="yes" id="allergy_Y"
+              data-group="allergy" data-target="allergyOther" onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesAllergy">Yes</label>
+          </div>
+          <div id="allergyOther" class="form-inline" style="display: none;">
+            <input type="text" class="form-control" name="YA" id="YA" style="width: 210px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" style="margin-left: -44px;">
+        <div class="form-group-flex">
+          <label class="form-label">Previous anesthesia</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="previous_anesthesia[]" value="no"
+              id="previous_anesthesia" data-group="previous_anesthesia" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noPreviousAnesthesia">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="previous_anesthesia[]" value="yes"
+              id="previous_anesthesia_Y" data-group="previous_anesthesia" data-target="previousAnesthesiaOther"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesPreviousAnesthesia">Yes</label>
+          </div>
+          <div id="previousAnesthesiaOther" class="form-inline" style="display: none;margin-left: -10px;">
+            <input type="text" class="form-control" name="YP" id="YP" placeholder="" style="width: 210px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group-flex">
+          <label class="form-label">Complication</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="complication[]" value="no" id="complication"
+              data-group="complication" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noComplication">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="complication[]" value="yes" id="complication_Y"
+              data-group="complication" data-target="complicationOther" onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesComplication">Yes</label>
+          </div>
+          <div id="complicationOther" class="form-inline" style="display: none;">
+            <input type="text" class="form-control" name="YCo" id="YCo" placeholder="" style="width: 210px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" style="margin-left:-35px;">
+        <div class="form-group-flex">
+          <label class="form-label">ประวัติเมารถเมาเรือ</label>
+
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="ประวัติเมารถเมาเรือ[]" value="no"
+              id="ประวัติเมารถเมาเรือ" data-group="motion_sickness" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noMotionSickness">No</label>
+          </div>
+
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="ประวัติเมารถเมาเรือ[]" value="yes"
+              id="motion_sickness_Y" data-group="motion_sickness" data-target="motionSicknessOther"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesMotionSickness">Yes</label>
+          </div>
+
+          <div id="motionSicknessOther" class="form-inline" style="display: none;">
+            <input type="text" class="form-control" name="motion_sickness_detail" id="motion_sickness_detail"
+              placeholder="" style="width: 210px; margin-left: -10px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group-flex">
+          <label class="form-label">Smoking</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="smoking[]" value="no" id="smoking"
+              data-group="smoking" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noSmoking">No</label>
+          </div>
+
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="smoking[]" value="yes" id="smoking_Y"
+              data-group="smoking" data-target="smokingYes" onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesSmoking">Yes</label>
+          </div>
+
+          <div id="smokingYes" class="form-inline" style="display: none; ">
+            <label class="form-label">Details</label>
+            <input type="text" class="form-control" name="YS" id="YS" style="width: 100px;">
+
+            <label class="form-label" style="margin-right:20px;">Stop
+              <input type="text" class="form-control" name="YS_stop" id="YS_stop" style="width: 100px;"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group-flex">
+          <label class="form-label">Alcohol</label>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="alcohol[]" value="no" id="alcohol"
+              data-group="alcohol" onclick="onlyOne(this)">
+            <label class="form-check-label" for="noAlcohol">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="alcohol[]" value="yes" id="alcohol_Y"
+              data-group="alcohol" data-target="alcoholYes" onclick="onlyOne(this)">
+            <label class="form-check-label" for="yesAlcohol">Yes</label>
+          </div>
+          <div id="alcoholYes" class="form-inline" style="display: none;">
+            <label class="form-label">Details</label>
+            <input type="text" class="form-control" name="YAl" id="YAl" placeholder="" style="width: 100px;">
+            <label class="form-label" style="margin-right:20px;">Stop
+              <input type="text" class="form-control" name="YAl_stop" id="YAl_stop" placeholder=""
+                style="width: 100px;"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Functional class</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="functional[]" value="I" id="funal"
+              data-group="functional" onclick="onlyOne(this)">
+            <label class="form-check-label" for="functionalI">I</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="functional[]" value="II" id="functional"
+              data-group="functional" onclick="onlyOne(this)">
+            <label class="form-check-label" for="functionalII">II</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="functional[]" value="III" id="functional"
+              data-group="functional" onclick="onlyOne(this)">
+            <label class="form-check-label" for="functionalIII">III</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="functional[]" value="IV" id="functional"
+              data-group="functional" onclick="onlyOne(this)">
+            <label class="form-check-label" for="functionalIV">IV</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="functional[]" value="ประเมินไม่ได้" id="functional"
+              data-group="functional" onclick="onlyOne(this)">
+            <label class="form-check-label" for="functionalUnable">ประเมินไม่ได้</label>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-6">
+        <label class="form-label">METs</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="mets[]" value="&#8805;4" id="mets" data-group="mets"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="mets">&#8805;4</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="mets[]" value="&lt;4" id="mets" data-group="mets"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="mets">&lt;4</label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Physical examination</h3>
+
+    <div class="d-flex align-items-center mb-3 flex-wrap">
+      <div class="me-3 d-flex align-items-center" style="margin-left: -5px;">
+        <label class="form-label me-2">BW</label>
+        <input type="number" class="form-control text-end" name="weight" id="weightInput" min="0" step="0.001"
+          oninput="this.value=this.value.replace(/[^0-9.]/g,''); calculateBMI();"
+          onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46">
+        <span class="ms-1">kg</span>
+      </div>
+
+      <div class="me-3 d-flex align-items-center" style="margin-left: -8px;">
+        <label class="form-label me-2">Ht</label>
+        <input type="number" class="form-control text-end" name="height" id="heightInput" min="0" step="0.001"
+          oninput="this.value=this.value.replace(/[^0-9.]/g,''); calculateBMI();"
+          onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46">
+        <span class="ms-1">cm</span>
+      </div>
+
+      <div class="me-3 d-flex align-items-center" style="margin-left: 15px;">
+        <label class="form-label me-2">BMI</label>
+        <input type="number" class="form-control text-end" name="bmi" id="bmiOutput" readonly>
+        <span class="ms-2">kg/m<sup>2</sup></span>
+      </div>
+
+
+      <div class="d-flex align-items-center " style="margin-left: 165px;">
+        <label class="form-label  me-3">GCS</label>
+        <label class="form-label  me-2">E</label>
+        <input type="text" class="form-control text-center" name="asa_e" id="asa_e">&emsp;
+        <label class="form-label  me-2">V</label>
+        <input type="text" class="form-control text-center" name="asa_v" id="asa_v">&emsp;
+        <label class="form-label  me-2">M</label>
+        <input type="text" class="form-control text-center" name="asa_m" id="asa_m">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center mb-3 flex-wrap">
+      <div class="me-3 d-flex align-items-center">
+        <label class="form-label  me-2">BT</label>
+        <input type="text" class="form-control text-end" name="bt" id="bt">
+        <span class="ms-1">&nbsp;</span>
+      </div>
+      <div class="me-3 d-flex align-items-center">
+        <label class="form-label  me-2">BP</label>
+        <input type="text" class="form-control text-end" name="bp" id="bp">
+        <span class="ms-1">mmHg</span>
+      </div>
+      <div class="me-3 d-flex align-items-center">
+        <label class="form-label  me-2">HR</label>
+        <input type="text" class="form-control text-end" name="hr" id="hr">
+        <span class="ms-1">bpm</span>
+      </div>
+      <div class="me-3 d-flex align-items-center">
+        <label class="form-label  me-2">RR</label>
+        <input type="text" class="form-control text-end" name="rr" id="rr">
+        <span class="ms-1">&nbsp;</span>
+      </div>
+      <div class="me-3 d-flex align-items-center" style="margin-left: 70px;">
+        <label class="form-label  me-2">SpO<sub>2</sub></label>
+        <input type="text" class="form-control text-end" name="spo2" id="spo2">
+        <span class="ms-1">%</span>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">On O<sub>2</sub></label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="on_o2[]" value="no" id="on_o2" data-group="on_o2"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="airwayWnl">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="on_o2[]" value="yes" id="y_on_o2" data-group="on_o2"
+              data-target="y_on_o2_Input" onclick="onlyOne(this)" style="margin-left: 1px;">
+            <label class="form-check-label" for="airwayAbnormalCheckbox">Yes</label>
+          </div>
+          <div id="y_on_o2_Input" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="on_o2_detail" id="on_o2_detail" placeholder="">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Cardiovascular Pulse</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="cardiovascular_pulse[]" value="regular"
+              id="cardiovascular_pulse" data-group="cardio" onclick="onlyOne(this)">
+            <label class="form-check-label" for="heartWnl">Regular</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="cardiovascular_pulse[]" value="irregular"
+              id="y_cardiovascular_pulse" data-group="cardio" data-target="n_cardiobox" onclick="onlyOne(this)"
+              style="margin-left: -35px;">
+            <label class="form-check-label" for="heartAbnormalCheckbox">Irregular</label>
+          </div>
+          <div id="n_cardiobox" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="abn_heart" id="abn_heart" placeholder="">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Respiratory</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="respiratory[]" value="wnl" id="respiratory"
+              data-group="respiratory" onclick="onlyOne(this)">
+            <label class="form-check-label" for="respiratoryWnl">WNL</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="respiratory[]" value="abn" id="abn_respiratory"
+              data-group="respiratory" data-target="respiratoryAbnInput" onclick="onlyOne(this)"
+              style="margin-left: -13px;">
+            <label class="form-check-label" for="respiratoryAbnCheckbox">Abn</label>
+          </div>
+          <div id="respiratoryAbnInput" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="respiratory_datail" id="respiratory_datail" placeholder="">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Abdomen</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="abdomen[]" value="wnl" id="abdomen"
+              data-group="abdomen" onclick="onlyOne(this)">
+            <label class="form-check-label" for="abdomenWnl">WNL</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="abdomen[]" value="abn" id="abn_abdomen"
+              data-group="abdomen" data-target="abdomenAbnormalInput" onclick="onlyOne(this)"
+              style="margin-left: -13px;">
+            <label class="form-check-label" for="abdomenAbnormalCheckbox">Abn</label>
+          </div>
+          <div id="abdomenAbnormalInput" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="abdomen_detail" id="abdomen_detail" placeholder=""
+              style="width: 180px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Extremities</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="extremities[]" value="wnl" id="extremities"
+              data-group="extremities" onclick="onlyOne(this)">
+            <label class="form-check-label" for="extremitiesWnl">WNL</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="extremities[]" value="abn" id="abn_extremities"
+              data-group="extremities" data-target="extremitiesAbnormalInput" onclick="onlyOne(this)"
+              style="margin-left: -13px;">
+            <label class="form-check-label" for="extremitiesAbnormalCheckbox">Abn</label>
+          </div>
+          <div id="extremitiesAbnormalInput" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="extremities_detail" id="extremities_detail" placeholder="">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Other system</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="other_system[]" value="wnl" id="other_system"
+              data-group="other" onclick="onlyOne(this)">
+            <label class="form-check-label" for="otherWnl">WNL</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="other_system[]" value="abn" id="abn_other_system"
+              data-group="other" data-target="otherAbnormalInput" onclick="onlyOne(this)" style="margin-left: -13px;">
+            <label class="form-check-label" for="otherAbnormalCheckbox">Abn</label>
+          </div>
+          <div id="otherAbnormalInput" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="other_system_detail" id="other_system_detail" placeholder=""
+              style="width: 180px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">สภาพจิตใจ วิตกกังวล</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="สภาพจิตใจ[]" value="no" id="สภาพจิตใจ"
+              data-group="stat_mind" onclick="onlyOne(this)">
+            <label class="form-check-label" for="n_stat_mind">No</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="สภาพจิตใจ[]" value="yes" id="สภาพจิตใจ"
+              data-group="stat_mind" onclick="onlyOne(this)" style="margin-left: 3px;">
+            <label class="form-check-label" for="y_stat_mind">Yes</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="border-bottom:none;">
+      <h3>Airway evaluation</h3>
+
+      <div class="row g-3">
+
+        <!-- Retained ETT from ward -->
+        <div class="col-md-6">
+          <label class="form-label">Retained ETT from ward</label>
+          <div class="checkbox-group">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="Retained_ETT_from_ward[]" value="no"
+                id="retainedEttNo" data-group="retained_ett" data-target="retained_ettbox"
+                onclick="onlyOne(this); toggleInput('retained_ettbox', false);">
+              <label class="form-label" for="retainedEttNo">No</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="Retained_ETT_from_ward[]" value="yes"
+                id="retainedEttYes" data-group="retained_ett" data-target="retained_ettbox"
+                onclick="onlyOne(this); toggleInput('retained_ettbox', this.checked);">
+              <label class="form-label" for="retainedEttYes">Yes</label>
+            </div>
+            <div id="retained_ettbox" class="inline-input" style="display: none;">
+              <input type="text" class="form-control" name="retained_ett_box" id="retained_ett_box" placeholder="">
+            </div>
+          </div>
+        </div>
+
+        <!-- Limitation Of Head/neck -->
+        <div class="col-md-6">
+          <label class="form-label">Limitation Of Head/neck</label>
+          <div class="checkbox-group"> 
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="Limitation_Of_Head/neck[]" value="no"
+                id="Limitation_Of_Head/neck" data-group="head_neck" data-target="head_neckbox"
+                onclick="onlyOne(this); toggleInput('head_neckbox', false);">
+              <label class="form-label" for="headNeckNo">No</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="Limitation_Of_Head/neck[]" value="yes"
+                id="y_Limitation_Of_Head/neck" style="margin-left: 1px;" data-group="head_neck"
+                data-target="head_neckbox" onclick="onlyOne(this); toggleInput('head_neckbox', this.checked);">
+              <label class="form-label" for="headNeckYes">Yes</label>
+            </div>
+            <div id="head_neckbox" class="inline-input" style="display: none;">
+              <input type="text" class="form-control" name="head_neck_box" id="head_neck_box" placeholder="">
+            </div>
+          </div>
+        </div>
+
+        <!-- Mallampati grade -->
+        <div class="col-md-6">
+          <label class="form-label">Mallampati grade</label>
+          <div class="checkbox-group" style="margin-left: px;">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="mallampati_grade[]" value="1" id="mallampati_grade"
+                data-group="mallampati" onclick="onlyOne(this);">
+              <label class="form-label" for="mallampati1">1</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 15px;">
+              <input type="checkbox" class="form-check-input" name="mallampati_grade[]" value="2" id="mallampati_grade"
+                data-group="mallampati" onclick="onlyOne(this);">
+              <label class="form-label" for="mallampati2">2</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 10px;">
+              <input type="checkbox" class="form-check-input" name="mallampati_grade[]" value="3" id="mallampati_grade"
+                data-group="mallampati" onclick="onlyOne(this);">
+              <label class="form-label" for="mallampati3">3</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 10px;">
+              <input type="checkbox" class="form-check-input" name="mallampati_grade[]" value="4" id="mallampati_grade"
+                data-group="mallampati" onclick="onlyOne(this);">
+              <label class="form-label" for="mallampati4">4</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 10px;">
+              <input type="checkbox" class="form-check-input" name="mallampati_grade[]" value="ประเมินไม่ได้"
+                id="mallampati_grade" data-group="mallampati" onclick="onlyOne(this);">
+              <label class="form-label" for="mallampatiNa">ประเมินไม่ได้</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Thyromental distance</label>
+          <div class="checkbox-group" style="margin-left: px;">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="thyromental_distance[]" value="&gt;6"
+                id="thyromental_distance" data-group="thyromental" onclick="onlyOne(this);">
+              <label class="form-label" for="thyromental_distance">&gt;6 cms</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 10px;">
+              <input type="checkbox" class="form-check-input" name="thyromental_distance[]" value="&lt;6"
+                id="thyromental_distance" style="margin-left: -6px;" data-group="thyromental" onclick="onlyOne(this);">
+              <label class="form-label" for="thyromental_distance">&lt;6cms</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 10px;">
+              <input type="checkbox" class="form-check-input" name="thyromental_distance[]" value="ประเมินไม่ได้"
+                id="thyromental_distance" data-group="thyromental" onclick="onlyOne(this);">
+              <label class="form-label" for="thyromental_distance">ประเมินไม่ได้</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Mouth opening</label>
+          <div class="checkbox-group" style="margin-left: px;">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="mouth_opening[]" value="&gt;3"
+                id="mouth_openingless" data-group="mouth" onclick="onlyOne(this);">
+              <label class="form-label" for="mouth_opening">&gt;3 cms</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 7px;">
+              <input type="checkbox" class="form-check-input" name="mouth_opening[]" value="&lt;3"
+                id="mouth_openingthan" data-group="mouth" onclick="onlyOne(this);">
+              <label class="form-label" for="mouth_opening">&lt;3 cms</label>
+            </div>
+            <div class="form-check form-check-inline" style="margin-left: 10px;">
+              <input type="checkbox" class="form-check-input" name="mouth_opening[]" value="ประเมินไม่ได้"
+                id="mouth_opening" data-group="mouth" onclick="onlyOne(this);">
+              <label class="form-label" for="mouth_opening">ประเมินไม่ได้</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teeth -->
+        <div class="col-md-6">
+          <label class="form-label">Teeth</label>
+          <div class="checkbox-group">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="teeth[]" value="norm1" id="teeth" data-group="teeth"
+                data-target="teethAbnormalInput" onclick="onlyOne(this); toggleInput('teethAbnormalInput', false);">
+              <label class="form-label" for="teethNorm1">Normal</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="teeth[]" value="abn" id="abn_teeth"
+                data-group="teeth" style="margin-left: -27px;" data-target="teethAbnormalInput"
+                onclick="onlyOne(this); toggleInput('teethAbnormalInput', this.checked);">
+              <label class="form-label" for="teethAbnormalCheckbox">Abn</label>
+            </div>
+            <div id="teethAbnormalInput" class="inline-input" style="display: none;">
+              <input type="text" class="form-control" name="abn_teeth_detail" id="abn_teeth_detail" placeholder="">
+            </div>
+          </div>
+        </div>
+
+        <!-- Expected difficult airway -->
+        <div class="col-md-4">
+          <label class="form-label">Expected difficult airway</label>
+          <div class="checkbox-group">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="Expected_difficult_airway[]" value="no"
+                id="Expected_difficult_airway" data-group="expected_airway" onclick="onlyOne(this);">
+              <label class="form-label" for="expectedAirwayNo">No</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="Expected_difficult_airway[]" value="yes"
+                id="y_Expected_difficult_airway" style="margin-left: -18px;" data-group="expected_airway"
+                data-target="expectedAirwayDetails2" onclick="onlyOne(this);">
+              <label class="form-label" for="expectedAirwayYes">Yes</label>
+            </div>
+
+            <!-- กล่องที่ 2 -->
+            <div id="expectedAirwayDetails2" class="mt-2" style="display: none;">
+
+              <input type="text" class="form-control" name="expected_airway_detail" id="expected_airway_detail"
+                placeholder="ระบุรายละเอียด" style="margin-top: -80px; margin-left: 160px; ">
+
+              <label class="form-label" style="margin-top: -40px;">If Yes plan</label>
+
+              <div class="form-check form-check-inline" style="margin-top: -20px;">
+                <input type="checkbox" class="form-check-input" name="if_yes_plan[]" value="Special_blade"
+                  id="if_yes_plan_S">
+                <label class="form-check-label" for="specialBlade">Special blade</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" name="if_yes_plan[]" value="VDO_laryngoscope"
+                  id="if_yes_plan_V">
+                <label class="form-check-label" for="vdoLaryngoscope">VDO laryngoscope</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" name="if_yes_plan[]" value="FOB" id="if_yes_plan_F">
+                <label class="form-check-label" for="fob">FOB</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" name="if_yes_plan[]" value="อื่นๆ" id="if_yes_other"
+                  onclick="toggleInput('expectedAirwayOtherBox', this.checked);">
+                <label class="form-check-label" for="expectedAirwayOther">อื่นๆ</label>
+
+                <div class="inline-input mt-2" id="expectedAirwayOtherBox" style="display: none;">
+                  <input type="text" class="form-control" name="if_yes_plan_other" id="if_yes_plan_other"
+                    placeholder="ระบุอื่น ๆ" style="margin-top:-10px;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Investigation & Assessment</h3>
+        <div class="row g-1 flex-warp">
+          <!-- CBC (Hb/Hct) -->
+          <div class="col-md-4">
+            <label class="form-label">Hb/Hct</label>
+            <select id="CBC_date" name="CBC_date" class="form-select mb-1"></select>
+            <input type="text" class="form-control" name="hb_hct" id="hb_hct">
+          </div>
+
+          <!-- PLT -->
+          <div class="col-md-4">
+            <label class="form-label">Plt</label>
+            <select id="PLT_date" name="PLT_date" class="form-select mb-1"></select>
+            <input type="text" class="form-control" name="plt" id="plt">&ensp;(x10³)
+          </div>
+
+          <!-- INR -->
+          <div class="col-md-4">
+            <label class="form-label">INR</label>
+            <select id="INR_date" name="INR_date" class="form-select mb-1"></select>
+            <input type="text" class="form-control" name="inr" id="inr">
+          </div>
+
+          <!-- Na, K, Cl, HCO3, BUN, Cr -->
+          <div class="form-inline" style="padding: 10px;display: flex; flex-wrap: wrap; gap: 20px;">
+
+            <div>
+              <label>Na</label>
+              <select id="Na_date" name="Na_date" class="form-select mb-1"></select>
+              <input type="text" name="na" id="na" style="width: 80px;" class="form-control">
+            </div>
+
+            <div>
+              <label>Cl</label>
+              <select id="Cl_date" name="Cl_date" class="form-select mb-1"></select>
+              <input type="text" name="cl" id="cl" style="width: 80px;" class="form-control">
+            </div>
+
+            <div>
+              <label>K</label>
+              <select id="K_date" name="K_date" class="form-select mb-1"></select>
+              <input type="text" name="k" id="k" style="width:80px ;" class="form-control">
+            </div>
+
+            <div>
+              <label>HCO<sub>3</sub></label>
+              <select id="HCO3_date" name="HCO3_date" class="form-select mb-1"></select>
+              <input type="text" name="hco3" id="hco3" style="width: 80px;" class="form-control">
+            </div>
+
+            <div>
+              <label>BUN</label>
+              <select id="BUN_date" name="BUN_date" class="form-select mb-1"></select>
+              <input type="text" name="bun" id="bun" style="width: 80px;" class="form-control">
+            </div>
+
+            <div>
+              <label>Cr</label>
+              <select id="Cr_date" name="Cr_date" class="form-select mb-1"></select>
+              <input type="text" name="cr" id="cr" style="width: 80px;" class="form-control">
+            </div>
+          </div>
+        </div>
+
+
+        
+        <div class="col-md-8">
+          <label class="form-label">Other </label>
+          <textarea name="other_invest" id="other_invest" class="form-control"></textarea>
+        </div>
+
+
+        <div class="checkbox-group" style="margin-top: 10px;">
+          <label class="form-label">CXR</label>
+
+          <!-- NO -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="cxr[]" value="no" id="cxr" data-group="cxrs"
+              onclick="clearGroup(this)">
+            <label class="form-check-label" for="ekgNo">No</label>
+          </div>
+
+          <!-- YES -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="cxr[]" value="yes" id="cxr_Y" data-group="cxrs"
+              data-target="cxr_box" onclick="multicheck(this)">
+            <label class="form-check-label" for="ekgYes">Yes</label>
+          </div>
+
+          <!-- WNL -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="cxr[]" value="wnl" id="cxr_W" data-group="cxrs"
+              data-target="cxr_box" onclick="multicheck(this)">
+            <label class="form-check-label" for="ekgWnl">WNL</label>
+          </div>
+
+          <!-- ABN -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="cxr[]" value="abn" id="cxr_A" data-group="cxrs"
+              data-target="cxr_box" onclick="multicheck(this)">
+            <label class="form-check-label" for="ekgAbnormalCheckbox">Abn</label>
+          </div>
+
+          <!-- Input Field -->
+          <div id="cxr_box" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="box_cxr" id="box_cxr" style="width: 500px;" >
+          </div>
+        </div>
+
+
+
+
+        <div class="checkbox-group" style="margin-top: 10px;">
+          <label class="form-label">EKG</label>
+
+          <!-- NO -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="ekg[]" value="no" id="ekg" data-group="ekgs"
+              onclick="clearGroup(this)">
+            <label class="form-check-label" for="ekgNo">No</label>
+          </div>
+
+          <!-- YES -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="ekg[]" value="yes" id="ekg_Y" data-group="ekgs"
+              data-target="ekgAbnormalInput" onclick="multicheck(this)">
+            <label class="form-check-label" for="ekgYes">Yes</label>
+          </div>
+
+          <!-- WNL -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="ekg[]" value="wnl" id="ekg_W" data-group="ekgs"
+              data-target="ekgAbnormalInput" onclick="multicheck(this)">
+            <label class="form-check-label" for="ekgWnl">WNL</label>
+          </div>
+
+          <!-- ABN -->
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="ekg[]" value="abn" id="ekg_A" data-group="ekgs"
+              data-target="ekgAbnormalInput" onclick="multicheck(this)">
+            <label class="form-check-label" for="ekgAbnormalCheckbox">Abn</label>
+          </div>
+
+          <!-- Input Field -->
+
+          <div id="ekgAbnormalInput" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="box_ekg" id="box_ekg" style="width: 500px;" >
+          </div>
+        </div>
+
+        <label class="form-label" style="margin-top: 10px;">Other investigation</label>
+        <textarea class="form-control mt-2" name="other_investigation" id="other_investigation" rows="2"
+          placeholder=""></textarea>
+        <label class="form-label" style="margin-top: 20px;">ASA classification</label>
+        <div class="checkbox-group">
+
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="1" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asa2">1</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="2" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asa3">2</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="3" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asa4">3</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="4" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asa5">4</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="5" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asa6">5</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="6" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asaE">6</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="asa_classification[]" id="asa_classification"
+              value="E" data-group="asa_main" onclick="onlyOne(this)">
+            <label class="form-check-label" for="asa1">E</label>
+          </div>
+        </div>
+
+        <label class="form-label" style="margin-top: 5px;">Plan</label>
+        <div class="checkbox-group">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="plan[]" value="ga" id="plan" data-group="plan"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="gaPlan">GA</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="plan[]" value="ra" id="plan" data-group="plan"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="raPlan">RA</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="plan[]" value="pnb" id="plan" data-group="plan"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="pnbPlan">PNB</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="plan[]" value="tiva" id="plan" data-group="plan"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="tivaPlan">TIVA</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="plan[]" value="mac" id="plan" data-group="plan"
+              onclick="onlyOne(this)">
+            <label class="form-check-label" for="macPlan">MAC</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" name="other_plan" id="other_plan" value="other"
+              data-group="plan" data-target="otherPlanInput"
+              onclick="onlyOne(this); toggleInput(this.dataset.target, this.checked);">
+            <label class="form-check-label" for="otherPlanCheckbox">Other</label>
+          </div>
+          <div id="otherPlanInput" class="inline-input" style="display: none;">
+            <input type="text" class="form-control" name="other_plan_box" id="other_plan_box" placeholder="">
+          </div>
+        </div>
+
+        <label class="form-label" style="margin-top: 10px;">Problem list</label><!---->
+        <textarea class="form-control mt-2" name="problem_list_box" id="problem_list_box" rows="2"
+          placeholder=""></textarea>
+
+        <label class="form-label" style="margin-top: 10px;">Anesthetic concerns</label>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" name="Anesthetic_concerns[]" value="Pt_Identification"
+                id="Anesthetic_concerns">
+              <label class="form-check-label" for="ptIdentificationConcern">Pt Identification</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-center">
+              <div class="form-check me-2">
+                <input type="checkbox" class="form-check-input" name="Anesthetic_concerns[]" value="bleeding"
+                  id="Anesthetic_concerns_bleeding">
+                <label class="form-check-label" for="bleedingConcernCheckbox">Bleeding</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <textarea class="form-control mt-2" name="anes_con" id="anes_con_box" rows="2" placeholder=""></textarea>
+
+
+
+      </div>
+
+      <div class="section">
+        <h3>Patient preparation</h3>
+        <div class="row g-3">
+          <div class="inlint-input" style="width: 150px;">
+            <label class="form-label" for="npo_time">NPO time</label>
+            <div style="position: relative;">
+              <input type="time" class="form-control" name="npo_time" id="npo_time" placeholder="hh:mm"
+                style="width: 100%;">
+              <span
+                style="position: absolute; right: -25px; top: 50%; transform: translateY(-50%); pointer-events: none;">น.</span>
+            </div>
+          </div>
+
+
+
+          <div class="inlint-input" style="width: 200px;margin-top:40px;margin-left:50px;">
+            <input type="date" class="form-control" name="npo_date" id="npo_date">
+          </div>
+
+
+          <div class="col-md-6" style="margin-top: 3px;margin-left:20px;">
+            <label class="form-label">Antibiotic</label>
+            <div class="checkbox-group">
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" name="antibiotic[]" value="no" id="antibiotic"
+                  data-group="Antibiotic" onclick="onlyOne(this);">
+                <label class=" form-check-label" for="n_stat_mind">No</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" name="antibiotic[]" value="yes" id="y_antibiotic"
+                  data-group="Antibiotic" data-target="antibiotic_box" onclick="onlyOne(this);">
+                <label class="form-check-label" for="y_stat_mind">Yes</label>
+              </div>
+              <div class="inline-input" style="display: none;" id="antibiotic_box">
+                <input type="text" class="form-control" name="antibiotic_detail" id="antibiotic_detail" placeholder="">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Blood components</label>
+          <div class="form-group">
+
+            <!-- NO -->
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="blood" value="no" id="n_blood"
+                data-group="blood_com" onclick="clearGroup(this)">
+              <label for="bloodNo" class="form-check-label">No</label>
+            </div>
+
+            <!-- PRC -->
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="blood" value="PRC" id="blood_prc"
+                data-group="blood_com" onclick="multicheck(this)" data-target="prc_bloodbox">
+              <label class="form-check-label" for="bloodPrc" style="margin-left: 5px;">PRC</label>
+
+              <div id="prc_bloodbox" class="inline-input" style="display: none;">
+                <input type="text" class="form-control" name="prc_blood_box" id="prc_blood_box"
+                  style="width:100px;margin-left:10px;" placeholder="unit">
+              </div>
+            </div>
+
+            <!-- FFP -->
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="blood" value="FFP" id="blood_ffp"
+                data-group="blood_com" onclick="multicheck(this)" data-target="ffp_bloodbox">
+              <label class="form-check-label" for="bloodFfp" style="margin-left: 5px;">FFP</label>
+
+              <div id="ffp_bloodbox" class="inline-input" style="display: none;">
+                <input type="text" class="form-control" name="ffp_blood_box" id="ffp_blood_box"
+                  style="width:100px;margin-left:12px;" placeholder="unit">
+              </div>
+            </div>
+
+            <!-- SDP -->
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="blood" value="SDP" id="blood_sdp"
+                data-group="blood_com" onclick="multicheck(this)" data-target="sdp_bloodbox">
+              <label class="form-check-label" for="bloodSdp" style="margin-left: 5px;">SDP</label>
+
+              <div id="sdp_bloodbox" class="inline-input" style="display: none;">
+                <input type="text" class="form-control" name="sdp_blood_box" id="sdp_blood_box"
+                  style="width:100px;margin-left:10px;" placeholder="unit">
+              </div>
+            </div>
+
+            <!-- Cryo -->
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="blood" value="Cryo" id="blood_cryo"
+                data-group="blood_com" onclick="multicheck(this)" data-target="cryo_bloodbox">
+              <label class="form-check-label" for="bloodCryo" style="margin-left: 5px;">Cryo</label>
+
+              <div id="cryo_bloodbox" class="inline-input" style="display: none;">
+                <input type="text" class="form-control" name="cryo_blood_box" id="cryo_blood_box"
+                  style="width:100px;margin-left:5px;" placeholder="unit">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+
+
+        <div class="col-md-6">
+          <label class="form-label">Post op ICU</label>
+          <div class="checkbox-group">
+            <div class="form-check form-check-inline">
+              <input type="checkbox" class="form-check-input" name="post_op_icu[]" value="no" id="n_post_op_icu"
+                data-group="post_op" onclick="onlyOne(this); ">
+              <label class="form-check-label" for="n_post_op">No</label>
+            </div>
+            <div style="display: flex; align-items: center;">
+              <!-- Checkbox + Label -->
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" name="post_op_icu[]" value="yes" id="y_post_op_icu"
+                  data-group="post_op" data-target="y_post_opbox" onclick="onlyOne(this); ">
+                <label class="form-check-label" for="y_post_op">Yes</label>
+              </div>
+
+              <!-- กล่องข้อความที่ซ่อน/แสดง -->
+              <div id="y_post_opbox" style="display: none; margin-left: 5px; width: 100px;">
+                <input type="text" class="form-control" name="post_op_box" id="post_op_box" placeholder="">
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-check form-check-inline" style="margin-top: 20px;">
+            <input type="checkbox" name="advice_step" id="advice_step" value="yes" class="form-check-input">
+            <label for="advice_step" class="form-label">Advice ขั้นตอนการระงับความรู้สึกและการปฏิบัติตัว</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" name="advice_ภาวะแทรกซ้อน/เหตุดารณ์ไม่พึงประสงค์" id="advice_ภาวะแทรกซ้อน"
+              value="advice_ภาวะแทรกซ้อน/เหตุดารณ์ไม่พึงประสงค์" class="form-check-input">
+            <label for="step2" class="form-label">Advice ภาวะแทรกซ้อน / เหตุดารณ์ไม่พึงประสงค์</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="checkbox" name="psycho_support" id="psycho_support" value="psycho_support"
+              class="form-check-input">
+            <label for="psycho" class="form-label">Psycho support</label>
+          </div><br>
+          <div class="inline-input" style="margin-top:-40px;">
+            <label for="comment" class="form-label">ให้คำแนะนำอื่นๆ</label>
+            <textarea name="give_advice" name="ให้คำแนะนำอื่นๆ" id="ให้คำแนะนำอื่นๆ" style="width: 900px;"></textarea>
+          </div>
+          <div class="form-check form-check-inline" style="margin-top:10px;">
+            <input type="checkbox" name="สามารถบอกแนวทางการดูแลตนเอง/ปฏิบัติได้"
+              id="สามารถบอกแนวทางการดูแลตนเอง/ปฏิบัติได้" value="สามารถบอกแนวทางการดูแลตนเอง/ปฏิบัติได้"
+              class="form-check-input">
+            <label for="save_self" class="form-label">สามารถบอกแนวทางการดูแลตนเอง / ปฏิบัติได้</label>
+          </div>
+        </div>
+        <div class="inline-input">
+          <!-- ผู้บันทึก -->
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <label for="recorder" class="form-label ">ผู้บันทึก</label>
+            <input type="text" name="recorder" id="recorder" class="form-control" style="width: 300px;">
+          </div>
+
+          <!-- วันที่บันทึก + เวลา -->
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: -10px;margin-left:10px;">
+            <!-- วันที่ -->
+            <label for="date_recorder" class="form-label ">วันที่บันทึก</label>
+            <input type="date" name="date_recorder" id="date_recorder" class="form-control" style="width: 200px;">
+
+            <!-- เวลา -->
+            <input type="time" name="time_recorder" id="time_recorder" class="form-control" style="width: 120px;">น.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <h3>การประเมินผู้ป่วยก่อนเข้าผ่าตัด</h3>
+    <div class="col-md-12">
+      <div class="form-check form-check-inline">
+        <input type="checkbox" class="form-check-input" name="pt_identification" value="pt_identification"
+          id="pt_identification">
+        <label class="form-check-label" for="assessmentBefore">Pt Identification</label>
+      </div>
+      <label class="form-label" style="margin-top:4px ;">อาการแรกรับ</label>
+      <textarea class="form-control mt-2" name="first_symptom" id="first_symptom" rows="2" placeholder=""
+        style="margin-top:-20px ;"></textarea>
+      <div class="form-check form-check-inline" style="margin-top: 20px;">
+        <label class="form-label me-2">IV fluid</label>
+        <div class="form-check form-check-inline">
+          <input type="checkbox" class="form-check-input" name="IV_fluid[]" value="no" id="n_iv" data-group="iv_fluid"
+            onclick="onlyOne(this)">
+          <label class=" form-check-label" for="no_iv">No</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input type="checkbox" class="form-check-input" name="IV_fluid[]" value="yes" id="y_iv" data-group="iv_fluid"
+            data-target="ivFluidDetails" onclick="onlyOne(this)">
+          <label class="form-check-label" for="y_iv">Yes</label>
+          <div class="inline-input" id="ivFluidDetails" style="display: none; ">
+            <input type="text" class="form-control" name="iv_details" id="iv_details" placeholder="กรอกข้อมูล"
+              style="width: 165px;">
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-3 flex-wrap" style="margin-left: 20px;margin-top:20px;">
+          <div class="me-3 d-flex align-items-center">
+            <label class="form-label  me-2">Rate</label>
+            <input type="text" class="form-control text-end" name="rate" id="rate"
+              style="width: 100px;margin-top:-5px;">
+            <span class="ms-1">ml/hr</span>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-3 flex-wrap" style="margin-left: -20px;margin-top:20px;">
+          <div class="me-3 d-flex align-items-center">
+            <label class="form-label  me-2">เหลือ</label>
+            <input type="text" class="form-control text-end" name="เหลือ" id="เหลือ"
+              style="width: 100px;margin-top:-5px;">
+            <span class="ms-1">ml</span>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-3 flex-wrap" style="margin-left: 15px;margin-top:20px;">
+          <div class="me-3 d-flex align-items-center">
+            <label class="form-label  me-2">Site</label>
+            <input type="text" class="form-control text-end" name="site" id="site"
+              style="width: 100px;margin-top:-5px;">
+            <span class="ms-1">&nbsp;</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-check form-check-inline">
+        <label class="form-label me-2">V/S</label>
+
+        <div class="me-2 d-flex align-items-center" style="margin-top:10px;">
+          <label class="form-label  ">BP</label>
+          <input type="text" class="form-control text-end" name="bp_v/s" id="bp_v/s"
+            style="margin-top: -10px;width:100px">
+          <span class="ms-1">mmHg</span>
+        </div>
+
+
+
+        <div class="me-2 d-flex align-items-center" style="margin-top:10px;margin-left:12px;">
+          <label class="form-label  me-2">HR</label>
+          <input type="text" class="form-control text-end" name="hr_v/s" id="hr_v/s"
+            style="margin-top: -10px;width:100px">
+          <span class="ms-1">bpm</span>
+        </div>
+
+
+
+        <div class="me-2 d-flex align-items-center" style="margin-top:10px;margin-left:8px;">
+          <label class="form-label  me-2">RR</label>
+          <input type="text" class="form-control text-end" name="rr_v/s" id="rr_v/s"
+            style="margin-top: -10px;width:100px">
+          <span class="ms-1">bpm</span>
+        </div>
+
+
+        <div class="me-3 d-flex align-items-center" style="margin-top:10px;margin-left:5px;">
+          <label class="form-label  me-2">SpO<sub>2</sub></label>
+          <input type="text" class="form-control text-end" name="spo2_v/s" id="spo2_v/s"
+            style="margin-top: -10px;width:100px">
+          <span class="ms-1">%</span>
+        </div>
+
+      </div>
+      <div class="form-check form-check-inline" style="margin-left:-22px">
+        <label class="form-label me-2 " style="margin-top: 20px;">ผู้บันทึก</label>
+        <input type="text" class="form-control mt-2" name="save" id="save" style="width: 500px;">
+
+      </div>
+      <div class="form-check form-check-inline">
+        <label class="form-label me-2" style="margin-top: 20px;">วันที่</label>
+        <input type="date" class="form-control mt-2" name="date" id="date" style="width:200px">&ensp;&ensp;&ensp;
+        <input type="time" class="form-control mt-2" name="time" id="time" style="width: 120px;"> &ensp;น.
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+  <div class="d-flex justify-content-end">
+    <button type="button" class="btn btn-primary btn-lg" id="nextButton">ถัดไป</button>
+  </div>
+
+  <div class="d-flex justify-content-start" style="margin-top: -48px;">
+    <button type="button" class="btn btn-primary btn-lg" onclick="backToPage(event)">ย้อนกลับ</button>
+  </div>
+
+  <script src="config.js.php"></script>
+  <script src="../../SCRIPT/script_pre.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  
+  <!-- Doc Name -->
+<!-- jQuery + Select2 -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+
+
+</body>
+
+</html>
+</form>

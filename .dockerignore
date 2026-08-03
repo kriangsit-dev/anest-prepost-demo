@@ -1,0 +1,22 @@
+# Composer/npm จะถูกติดตั้งใหม่ใน image
+vendor/
+node_modules/
+
+# ไม่ต้องอยู่ใน image
+.git/
+.github/
+data/
+storage/logs/
+docs/
+*.log
+.env
+.env.*
+docker-compose.yml
+docker-compose.override.yml
+README.md
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

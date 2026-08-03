@@ -1,0 +1,91 @@
+# =====================================================================
+#  Anest Pre/Post Anesthetic Record — Demo stack
+#
+#  รันด้วยคำสั่งเดียว ไม่ต้องสร้าง .env ก่อน:
+#      docker compose up -d
+#
+#  ค่าทุกตัวมี default สำหรับ demo อยู่แล้ว ถ้าต้องการ override
+#  ให้ก๊อป .env.example เป็น .env แล้วแก้ค่าที่ต้องการ
+# =====================================================================
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: anest/web:demo
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Bangkok
+
+      # --- ฐานข้อมูล ---
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-anest_demo}
+      MYSQL_USER: ${MYSQL_USER:-anest}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-anest_demo_pw}
+
+      # --- ความปลอดภัย ---
+      # คีย์นี้ใช้สำหรับ demo เท่านั้น ตอนใช้งานจริงต้องสร้างใหม่:
+      #   openssl rand -base64 32
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-ZGVtby1vbmx5LWtleS1kby1ub3QtdXNlLWluLXByb2Q=}
+
+      # --- โหมด demo ---
+      # 1 = ตอบ API จากข้อมูลจำลองในเครื่อง ไม่ต้องต่อเครือข่ายโรงพยาบาล
+      # 0 = ยิงไปยัง API จริงตาม API_URL_* ด้านล่าง
+      DEMO_MODE: ${DEMO_MODE:-1}
+
+      # --- ปลายทาง API ของโรงพยาบาล (ใช้เมื่อ DEMO_MODE=0 เท่านั้น) ---
+      API_URL_PAT: ${API_URL_PAT:-}
+      API_URL_LOCATION: ${API_URL_LOCATION:-}
+      API_URL_LAB: ${API_URL_LAB:-}
+      API_URL_VITAL: ${API_URL_VITAL:-}
+      API_URL_PRE: ${API_URL_PRE:-}
+      API_URL_USER: ${API_URL_USER:-}
+      API_URL_DOCTOR: ${API_URL_DOCTOR:-}
+      BACKEND_LOCATION_URL: ${BACKEND_LOCATION_URL:-}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    environment:
+      TZ: Asia/Bangkok
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_demo_pw}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-anest_demo}
+      MYSQL_USER: ${MYSQL_USER:-anest}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-anest_demo_pw}
+    command: >
+      --max_connections=600
+      --wait_timeout=28800
+      --interactive_timeout=28800
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      # สคริปต์ในโฟลเดอร์นี้จะถูกรันตามลำดับชื่อไฟล์ ตอนสร้าง container ครั้งแรก
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "${PMA_PORT:-8081}:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_demo_pw}
+      TZ: Asia/Bangkok
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  dbdata:

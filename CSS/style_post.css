@@ -1,0 +1,369 @@
+    *{
+      box-sizing: border-box;
+    }
+    /* สำหรับ Chrome, Safari, Edge */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;}
+
+    body {
+      font-family: 'Sarabun', sans-serif; /* ใช้ Sarabun ที่ใกล้เคียง TH Sarabun New และมีใน Google Fonts */
+      font-size: 1rem; /* ปรับขนาดฟอนต์พื้นฐานให้เล็กลงเล็กน้อย */
+      padding: 50px;
+      max-width: 1200px; /* ปรับลดความกว้างสูงสุดอีกเพื่อให้พอดี */
+      margin: 50px auto; /* เพิ่ม margin ด้านบนและล่าง */
+      background: #fff;
+      color: #000;
+      line-height: 1.4; /* ปรับ line-height เพื่อการอ่านที่ดีขึ้น */
+      border: 1px solid #000; /* กรอบโดยรวมของฟอร์ม */
+    }
+
+    /* Header Info (Top Left & Right) */
+    .header-info {
+      display: flex;
+    
+      align-items: flex-end;
+      margin-bottom: 10px;
+      font-size: 0.75rem; /* ขนาดฟอนต์เล็กตามรูป */
+      line-height: 1; /* ลด line-height */
+    }
+    .header-info span {
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-size: 1.5rem; /* ขนาดหัวข้อหลัก */
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px; /* เพิ่มระยะห่างด้านล่าง */
+      color: #000;
+    }
+
+    /* General Section Styling */
+    .section {
+      padding: 10px 0; /* ลด padding แนวตั้งใน section */
+      margin-top: 10px;
+      border-bottom: 1px solid #e0e0e0; /* เส้นแบ่งบางๆ ระหว่าง section */
+    }
+
+    .section:last-of-type {
+      border-bottom: none; /* ไม่มีเส้นแบ่งที่ส่วนสุดท้าย */
+      padding-bottom: 0; /* ไม่มี padding ด้านล่าง */
+    }
+
+    .section h3 {
+      font-size: 1.1rem; /* ขนาดหัวข้อส่วน */
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 8px; /* ลด margin-bottom */
+      padding-bottom: 4px; /* ลด padding-bottom */
+      border-bottom: 1px solid #000; /* เส้นใต้หัวข้อส่วน */
+      display: inline-block; /* ทำให้เส้นใต้พอดีกับข้อความ */
+    }
+
+    /* Labels and Inputs */
+    .form-label {
+      font-weight: normal;
+      color: #000;
+      margin-bottom: 0.3rem; /* ระยะห่างด้านล่าง label */
+      display: inline-block; /* ทำให้ label อยู่ในบรรทัดเดียวกับ input ได้ */
+      font-size: 1.1rem; /* ขนาดฟอนต์ label */
+      vertical-align: middle;
+      white-space: nowrap; /* ป้องกัน label ขึ้นบรรทัดใหม่ก่อน input */
+    }
+
+    .form-control {
+      display: inline-block;
+      width: auto; /* เริ่มต้นด้วย auto */
+      padding: 0.2rem 0.5rem; /* ปรับ padding ให้เล็กพอดี */
+      font-size: 0.9rem; /* ขนาดฟอนต์ input */
+      line-height: 1.3;
+      color: #000;
+      background-color: #fff;
+      border: 1px solid #000; /* ขอบ input สีดำ */
+      border-radius: 0; /* ไม่มีขอบโค้ง */
+      vertical-align: middle;
+      min-height: 28px; /* กำหนดความสูงขั้นต่ำ */
+    }
+
+    .form-control:focus {
+      border-color: #000;
+      box-shadow: none;
+      outline: 0;
+    }
+
+    textarea.form-control {
+      min-height: 60px; /* ลดความสูง textarea */
+      width: 100%; /* ให้เต็มความกว้าง */
+      vertical-align: top; /* จัดแนวตั้งให้เป็น top */
+    }
+
+    /* Checkbox & Radio Styles */
+    .form-check {
+      padding-right: 0;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      line-height: 1; /* ลด line-height เพื่อให้ชิดกัน */
+    }
+
+    .form-check-input {
+      position: static;
+      margin-right: 6px; /* ระยะห่างระหว่าง checkbox กับ label */
+      width: 35px; /* ขนาด checkbox */
+      height: 35px; /* ขนาด checkbox */
+      border-radius: 0;
+      border: 1px solid #000;
+      flex-shrink: 0; /* ป้องกันไม่ให้ checkbox หดตัว */
+      font-size: 1.2;
+    }
+    .form-check-input:checked {
+        background-color: #000; /* เมื่อเลือก ให้เป็นสีดำ */
+        border-color: #000;
+    }
+
+    .form-check-label {
+      font-size: 1.1rem; /* ขนาดฟอนต์ label ของ checkbox */
+      color: #000;
+      line-height: 1.2;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 15px; /* ระยะห่างระหว่าง checkbox item */
+      margin-top: 5px;
+      align-items: center;
+    }
+
+    .checkbox-group .form-check {
+      margin-bottom: 0;
+    }
+
+    /* Inline Input for Yes/Other */
+    .inline-input {
+      display: inline-flex; /* ใช้ inline-flex เพื่อจัดเรียงภายใน */
+      align-items: center;
+      margin-left: 10px; /* ระยะห่างจาก checkbox/label */
+      gap: 5px; /* ระยะห่างระหว่าง label กับ input ภายใน inline-input */
+      flex-wrap: wrap; /* ให้ขึ้นบรรทัดใหม่ได้ถ้าไม่พอ */
+    }
+    .inline-input .form-control {
+        width: 100px; /* กำหนดความกว้างมาตรฐานสำหรับ input ใน inline-input */
+    }
+    .inline-input .form-label {
+        margin-bottom: 0; /* ไม่ให้มี margin-bottom ใน inline context */
+    }
+
+    /* Grid Adjustments */
+    .row.g-3 {
+      --bs-gutter-x: 1.2rem; /* ลดระยะห่างแนวนอนของ grid */
+      --bs-gutter-y: 0.7rem; /* ลดระยะห่างแนวตั้งของ grid */
+      margin-left: -0.6rem; /* ชดเชย gutter */
+      margin-right: -0.6rem;
+    }
+
+    .row > div[class^="col-"] {
+      padding-left: 0.6rem; /* ชดเชย gutter */
+      padding-right: 0.6rem;
+    }
+
+    /* Smaller Section Headers */
+    h5 {
+      font-size: 1rem; /* ขนาดหัวข้อ h5 */
+      color: #000;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      border-bottom: 1px dashed #000; /* เส้นประ */
+      padding-bottom: 3px;
+    }
+
+    /* Specific Section: PRE ANESTHETIC RECORD */
+    .patient-record-section {
+      border: 1px solid #000;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 15px; /* เพิ่มระยะห่างด้านล่าง */
+    }
+    .patient-record-section p {
+      font-size: 1.2rem; /* ขนาดหัวข้อ PRE ANESTHETIC RECORD */
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #000;
+      text-align: center;
+    }
+    /* Fixed width for specific text inputs */
+    .patient-record-section .form-control {
+        width: 100%; /* ให้เต็มความกว้างใน col ของมัน */
+    }
+    .patient-record-section .col-md-3 .form-control {
+        width: 100px; /* กำหนดความกว้างเฉพาะสำหรับ AGE, HN, AN, WARD */
+    }
+    .patient-record-section .col-md-6 .form-control {
+        width: 80%; /* กลับไปเต็มความกว้างสำหรับ NAME, LASTNAME, SHEET */
+    }
+
+    /* BMI, Ht, GCS Group */
+    .d-flex.align-items-center {
+      margin-bottom: 5px;
+      flex-wrap: wrap; /* ให้ขึ้นบรรทัดใหม่ได้ */
+    }
+    .d-flex.align-items-center .form-label {
+      margin-right: 5px;
+      font-size: 0.95rem; /* ปรับขนาด label */
+    }
+    .d-flex.align-items-center .form-control {
+      width: 65px; /* ปรับความกว้าง input ตัวเลข */
+      text-align: center;
+    }
+    .d-flex.align-items-center span {
+      margin-left: 3px;
+      margin-right: 15px;
+      font-size: 0.85rem; /* ขนาดหน่วย */
+      white-space: nowrap;
+    }
+    .d-flex.align-items-center button {
+      font-size: 0.8rem !important; /* ขนาดปุ่มคำนวณ */
+      padding: 0.1rem 0.5rem !important;
+      margin-left: 10px !important;
+      border: 1px solid #000;
+      color: #000;
+      background-color: #f0f0f0;
+      white-space: nowrap;
+    }
+    .d-flex.align-items-center button:hover {
+        background-color: #e0e0e0;
+    }
+
+    .gcs-inputs {
+      margin-left: auto; /* ชิดขวา */
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap; /* ป้องกัน GCS แตกบรรทัด */
+    }
+    .gcs-inputs .form-label {
+      font-size: 1rem; /* ขนาดฟอนต์ GCS E, V, M */
+      font-weight: bold;
+      margin-right: 5px;
+      margin-left: 10px; /* ระยะห่างจาก BMI */
+    }
+    .gcs-inputs .form-control {
+      width: 45px !important; /* กำหนดความกว้างเฉพาะ GCS inputs */
+      margin-right: 5px;
+    }
+    .gcs-inputs .form-control:last-of-type {
+        margin-right: 0;
+    }
+
+
+    /* Form group with flexible labels */
+    .form-group-flex {
+        display: flex;
+        align-items: center;
+        gap: 10px; /* ระยะห่างระหว่าง label กับ input */
+        flex-wrap: wrap; /* อนุญาตให้ขึ้นบรรทัดใหม่ */
+    }
+    .form-group-flex .form-label {
+        min-width: 120px; /* กำหนดความกว้างขั้นต่ำของ label เพื่อให้จัดเรียงได้ดี */
+        text-align: right; /* จัด label ชิดขวา */
+        padding-right: 10px; /* ระยะห่างจาก input */
+    }
+    .form-group-flex .form-control {
+        flex-grow: 1; /* ให้ input ขยายเต็มพื้นที่ที่เหลือ */
+        max-width: 250px; /* จำกัดความกว้างสูงสุดของ input ในกลุ่มนี้ */
+    }
+    .form-group-flex .form-check-inline {
+        margin-left: 0; /* Reset default Bootstrap margin */
+    }
+    .form-group-flex .inline-input {
+        flex-grow: 1; /* ให้ input ใน inline-input ขยายได้ */
+        max-width: none; /* ยกเลิก max-width */
+    }
+    .form-group-flex .inline-input .form-control {
+        flex-grow: 1;
+        max-width: 100px; /* กำหนดความกว้างสำหรับ input ที่มี Yes/No */
+    }
+
+    /* Specific adjustments for Patient History and Investigation & Assessment */
+    .section h5 + .checkbox-group,
+    .section h3 + .checkbox-group {
+        margin-top: 8px; /* ระยะห่างจากหัวข้อถึง checkbox group */
+    }
+    .section h5 + .form-label + .form-control {
+        margin-top: 5px; /* ระยะห่างจากหัวข้อถึง input ที่ไม่มี label ด้านบน */
+    }
+    .section .row .form-label {
+        margin-bottom: 0.2rem; /* ลดระยะห่างด้านล่าง label ใน row */
+    }
+    .section .row .form-control {
+        width: 100%; /* ให้ input เต็มความกว้างของ col */
+    }
+
+    /* Specific width for some inputs */
+    input[name="pac_date"],
+    input[name="surgery_date"],
+    input[name="lab_date"] {
+        width: 120px !important; /* ความกว้างสำหรับ input วันที่ */
+    }
+    input[name="hb_hct"],
+    input[name="plt"],
+    input[name="inr"] {
+        width: 90px !important; /* ความกว้างสำหรับ input lab */
+    }
+    input[name="other_location"],
+    input[name="other_Service_type"],
+    input[name="other_service_type"],
+    input[name="other_plan_box"],
+    input[name="bleeding"],
+    input[name="abn_cxr"],
+    input[name="abn_ekg"],
+    input[name="other_investigation"],
+    input[name="abn_airway"],
+    input[name="abn_heart"],
+    input[name="abn_respiratory"],
+    input[name="abn_abdomen"],
+    input[name="abn_extremities"],
+    input[name="abn_other"],
+    input[name="abn_teeth"] {
+        width: 180px !important; /* ความกว้างมาตรฐานสำหรับ input 'Other'/'Abnormal' */
+    }
+    input[name="other_tech_box"] {
+        width: 180px !important;
+    }
+
+    /* Smoking/Alcohol details */
+    #smokingYes .form-control,
+    #alcoholYes .form-control {
+        width: 100px !important; /* ปรับความกว้างสำหรับ input 'Details' และ 'Stop' */
+    }
+    #smokingYes .form-label,
+    #alcoholYes .form-label {
+        margin-left: 10px;
+    }
+
+    /* Expected difficult airway details */
+    #expectedAirwayDetails {
+        margin-top: 5px;
+        
+        margin-left: 0; /* ลบ margin-left เพื่อให้จัดเรียงได้ง่ายขึ้น */
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px 15px;
+        
+    }
+    #expectedAirwayDetails .form-label {
+        margin-right: 0;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+    #expectedAirwayDetails .form-check-inline {
+        margin-right: 0;
+        margin-left: 0;
+    }
+    #expectedAirwayDetails .form-control {
+        width: 200px !important;
+        flex-grow: 0; /* ไม่ให้ขยาย */
+    
+    }

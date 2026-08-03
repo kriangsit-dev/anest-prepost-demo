@@ -1,0 +1,33 @@
+# ---- Secrets ----
+# ห้าม commit ไฟล์นี้เด็ดขาด ใช้ .env.example เป็นแม่แบบแทน
+.env
+.env.*
+!.env.example
+
+# ---- Dependencies ----
+/vendor/
+/node_modules/
+
+# ---- Runtime ----
+/storage/logs/*
+!/storage/logs/.gitkeep
+*.log
+
+# ---- ข้อมูลฐานข้อมูลจริง ----
+# ห้ามนำ data directory ของ MySQL หรือ dump ที่มีข้อมูลผู้ป่วยเข้ารีโป
+/data/
+*.ibd
+*.pem
+*.sql
+!/db/init/*.sql
+
+# ---- Local override สำหรับนักพัฒนา ----
+docker-compose.override.yml
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.sublime-workspace
+*.sublime-project
