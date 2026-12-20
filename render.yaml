@@ -1,0 +1,17 @@
+# Render Blueprint — เปิด demo ออนไลน์ด้วยปุ่ม "Deploy to Render" ใน README
+services:
+  - type: web
+    name: anest-prepost-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: MYSQL_PASSWORD
+        generateValue: true

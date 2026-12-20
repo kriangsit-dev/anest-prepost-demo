@@ -1,0 +1,12 @@
+# ตั้งค่า MariaDB ให้ใช้หน่วยความจำน้อย เพราะ Render Free มี RAM 512 MB
+# รวมกับ Apache + PHP ใน container เดียวกัน
+[mysqld]
+innodb_buffer_pool_size = 64M
+innodb_log_buffer_size  = 8M
+key_buffer_size         = 8M
+performance_schema      = OFF
+max_connections         = 40
+skip-name-resolve
+character-set-server    = utf8mb4
+collation-server        = utf8mb4_unicode_ci
+default-time-zone       = '+07:00'

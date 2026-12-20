@@ -59,6 +59,21 @@ docker compose down -v
 
 ---
 
+## เปิด demo ออนไลน์บน Render (ฟรี)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/kriangsit-dev/anest-prepost-demo)
+
+กดปุ่มด้านบน แล้วยืนยันการสร้าง service ใน Render ระบบจะอ่าน `render.yaml`
+แล้ว build จาก `deploy/render/Dockerfile` ให้เอง
+
+- **ฐานข้อมูลอยู่ใน container เดียวกับเว็บ** (MariaDB) เพราะแพ็กเกจฟรีของ Render ไม่มี MySQL ให้
+- **ข้อมูลถูกรีเซ็ตเป็นข้อมูลตัวอย่างทุกครั้งที่ service เริ่มทำงานใหม่** สิ่งที่ผู้เข้าชมกรอกไว้จะไม่ค้างอยู่ถาวร
+- **แพ็กเกจฟรีจะหลับเมื่อไม่มีคนเข้า 15 นาที** การเปิดครั้งถัดไปต้องรอประมาณ 1–2 นาที
+- `JWT_SECRET_KEY` และรหัสผ่านฐานข้อมูลถูกสุ่มใหม่ให้อัตโนมัติ ไม่ใช้ค่า demo ใน `docker-compose.yml`
+- ไม่มี phpMyAdmin ในเวอร์ชันออนไลน์
+
+---
+
 ## ภาพหน้าจอ
 
 > ไฟล์ภาพอยู่ใน `docs/screenshots/` — ดูวิธีสร้างใหม่ได้ที่หัวข้อ [สร้างภาพหน้าจอใหม่](#สร้างภาพหน้าจอใหม่)
